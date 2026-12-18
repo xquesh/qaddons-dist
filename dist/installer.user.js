@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         QADDONS
 // @namespace    margonem-toolkit
-// @version      1.0.7
+// @version      1.0.8
 // @homepageURL  https://github.com/xquesh/quesh-addons
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/installer.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/installer.user.js
@@ -16,12 +16,15 @@
 
 (() => {
     try {
-        const css = localStorage.getItem('qaddons-sakura-loading-css');
+        const saved = JSON.parse(localStorage.getItem('margonem_toolkit_settings') || '{}');
+        const enabled = saved.addons?.['sakura-theme']?.enabled;
+        const css = enabled && (localStorage.getItem('qaddons-sakura-loading-css') ||
+            '.loader-layer .loader-image{opacity:0!important}.loader-layer .inner-wrapper .inner{background:#db7199!important}');
         if (css) {
             const style = document.createElement('style');
             style.id = 'qa-sakura-early';
             style.textContent = css;
-            (document.head || document.documentElement).appendChild(style);
+            document.documentElement.appendChild(style);
         }
     } catch { /* The game can load without cached theme styles. */ }
     const script = document.createElement('script');
