@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         QADDONS
 // @namespace    margonem-toolkit
-// @version      1.0.5
+// @version      1.0.6
 // @homepageURL  https://github.com/xquesh/quesh-addons
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/installer.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/installer.user.js
@@ -11,7 +11,7 @@
 // @exclude      https://forum.margonem.pl/*
 // @exclude      https://forum.margonem.com/*
 // @grant        none
-// @run-at       document-idle
+// @run-at       document-start
 // ==/UserScript==
 
 (() => {
