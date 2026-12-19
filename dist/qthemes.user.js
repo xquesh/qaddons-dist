@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         QTHEMES
 // @namespace    margonem-qthemes
-// @version      1.0.18
+// @version      1.0.19
 // @description  Motywy gry i efekty postaci.
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
@@ -20,6 +20,7 @@
         const saved = JSON.parse(localStorage.getItem('qthemes-settings') ?? localStorage.getItem('margonem_toolkit_settings') ?? '{}');
         if (saved.addons?.['sakura-theme']?.enabled) {
             root.classList.add('qa-sakura-theme');
+            if (saved.addons['sakura-theme'].settings?.themeStyle === 'stellar') root.classList.add('qa-stellar-theme');
             earlyStyle = document.createElement('style');
             earlyStyle.id = 'qthemes-sakura-early';
             earlyStyle.textContent = localStorage.getItem('qthemes-sakura-loading-css') || localStorage.getItem('qaddons-sakura-loading-css') ||
@@ -28,11 +29,11 @@
         }
     } catch { /* Loading can continue without cached styles. */ }
     const script = document.createElement('script');
-    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=118-${Math.floor(Date.now() / 300000)}`;
+    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=119-${Math.floor(Date.now() / 300000)}`;
     script.async = true;
     script.onerror = () => {
         earlyStyle?.remove();
-        root.classList.remove('qa-sakura-theme');
+        root.classList.remove('qa-sakura-theme', 'qa-stellar-theme');
         console.error('[QTHEMES] Nie udało się pobrać runtime.');
     };
     (document.head || document.documentElement).appendChild(script);
