@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         QTHEMES
 // @namespace    margonem-qthemes
-// @version      1.0.4
+// @version      1.0.5
 // @description  Motywy gry i efekty postaci.
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
@@ -25,8 +25,8 @@
         }
     } catch { /* Loading can continue without cached styles. */ }
     const script = document.createElement('script');
-    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=${Date.now()}`;
-    script.async = false;
+    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=${Math.floor(Date.now() / 300000)}`;
+    script.async = true;
     script.onerror = () => console.error('[QTHEMES] Nie udało się pobrać runtime.');
     (document.head || document.documentElement).appendChild(script);
 })();
