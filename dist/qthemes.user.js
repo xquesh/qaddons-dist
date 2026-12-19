@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         QTHEMES
 // @namespace    margonem-qthemes
-// @version      1.0.2
+// @version      1.0.3
 // @description  Motywy gry i efekty postaci.
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
