@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         QTHEMES
 // @namespace    margonem-qthemes
-// @version      1.0.22
+// @version      1.0.23
 // @description  Motywy gry i efekty postaci.
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
@@ -23,13 +23,18 @@
             if (saved.addons['sakura-theme'].settings?.themeStyle === 'stellar') root.classList.add('qa-stellar-theme');
             earlyStyle = document.createElement('style');
             earlyStyle.id = 'qthemes-sakura-early';
-            earlyStyle.textContent = localStorage.getItem('qthemes-sakura-loading-css') || localStorage.getItem('qaddons-sakura-loading-css') ||
-                '.loader-layer .loader-image{opacity:0!important}.loader-layer .inner-wrapper .inner{background:#db7199!important}';
+            const cachedCss = localStorage.getItem('qthemes-sakura-loading-css') || localStorage.getItem('qaddons-sakura-loading-css') ||
+                '.loader-layer .inner-wrapper .inner{background:#db7199!important}';
+            // This rule also overrides the previous version's cached CSS before runtime loads.
+            earlyStyle.textContent = cachedCss + `
+.qa-sakura-theme :is(.layer.loader-layer .loader-image,.loader-image,img[src*="/gui/loader/loader-image"]){content:normal!important;object-position:10000px 10000px!important;overflow:hidden!important;font-size:0!important;background:var(--qa-sakura-cutout,none) center/contain no-repeat!important}
+.qa-stellar-theme :is(.layer.loader-layer .loader-image,.loader-image,img[src*="/gui/loader/loader-image"]){background-size:cover!important;background-position:center top!important}
+`;
             root.appendChild(earlyStyle);
         }
     } catch { /* Loading can continue without cached styles. */ }
     const script = document.createElement('script');
-    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=122-${Math.floor(Date.now() / 300000)}`;
+    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=123-${Math.floor(Date.now() / 300000)}`;
     script.async = true;
     script.onerror = () => {
         earlyStyle?.remove();
