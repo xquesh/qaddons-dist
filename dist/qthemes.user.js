@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         QTHEMES
 // @namespace    margonem-qthemes
-// @version      1.0.28
+// @version      1.0.29
 // @description  Motywy gry i efekty postaci.
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
@@ -21,6 +21,10 @@
         if (saved.addons?.['sakura-theme']?.enabled) {
             root.classList.add('qa-sakura-theme');
             if (saved.addons['sakura-theme'].settings?.themeStyle === 'stellar') root.classList.add('qa-stellar-theme');
+            if (saved.addons['sakura-theme'].settings?.themeStyle === 'black') {
+                root.classList.add('qa-simple-black');
+                if (saved.addons['sakura-theme'].settings?.emberAnimation === false) root.classList.add('qa-black-static');
+            }
             earlyStyle = document.createElement('style');
             earlyStyle.id = 'qthemes-sakura-early';
             const cachedCss = localStorage.getItem('qthemes-sakura-loading-css') || localStorage.getItem('qaddons-sakura-loading-css') ||
@@ -29,16 +33,17 @@
             earlyStyle.textContent = cachedCss + `
 .qa-sakura-theme :is(.layer.loader-layer .loader-image,.loader-image,img[src*="/gui/loader/loader-image"]){content:normal!important;object-position:10000px 10000px!important;overflow:hidden!important;font-size:0!important;background:var(--qa-sakura-cutout,none) center/contain no-repeat!important}
 .qa-stellar-theme :is(.layer.loader-layer .loader-image,.loader-image,img[src*="/gui/loader/loader-image"]){background-size:cover!important;background-position:center top!important}
+.qa-simple-black :is(.layer.loader-layer .loader-image,.loader-image,img[src*="/gui/loader/loader-image"]){background:radial-gradient(ellipse at 50% 70%,#ff8b38a0,transparent 58%),var(--qa-black-embers,none)!important}
 `;
             root.appendChild(earlyStyle);
         }
     } catch { /* Loading can continue without cached styles. */ }
     const script = document.createElement('script');
-    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=128-${Math.floor(Date.now() / 300000)}`;
+    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=129-${Math.floor(Date.now() / 300000)}`;
     script.async = true;
     script.onerror = () => {
         earlyStyle?.remove();
-        root.classList.remove('qa-sakura-theme', 'qa-stellar-theme');
+        root.classList.remove('qa-sakura-theme', 'qa-stellar-theme', 'qa-simple-black', 'qa-black-static');
         console.error('[QTHEMES] Nie udało się pobrać runtime.');
     };
     (document.head || document.documentElement).appendChild(script);
