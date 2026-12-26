@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Notyfikator
 // @namespace    margonem-qnotifier
-// @version      1.0.0
-// @description  Animowane burze i powiadomienia o legendarnym łupie.
+// @version      1.1.0
+// @description  Animowane efekty i powiadomienia o legendarnym łupie.
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/notifier.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/notifier.user.js
 // @match        https://*.margonem.pl/*
