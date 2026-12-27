@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         QTHEMES
 // @namespace    margonem-qthemes
-// @version      1.0.41
+// @version      1.0.42
 // @description  Motywy gry i efekty postaci.
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
@@ -35,14 +35,14 @@
 .qa-sakura-theme :is(.layer.loader-layer .loader-image,.loader-image,img[src*="/gui/loader/loader-image"]){content:normal!important;object-position:10000px 10000px!important;overflow:hidden!important;font-size:0!important;background:var(--qa-sakura-cutout,none) center/contain no-repeat!important}
 .qa-stellar-theme :is(.layer.loader-layer .loader-image,.loader-image,img[src*="/gui/loader/loader-image"]){background-size:cover!important;background-position:center top!important}
 .qa-manda-theme :is(.loader-layer .loader-image,.loader-image,img[src*="/gui/loader/loader-image"]){display:none!important}
-html.qa-manda-theme .layer.loader-layer{background:linear-gradient(90deg,#09070a 12%,#09070a00 30%),#09070a var(--qa-sakura-landscape,none) calc(100% + 12vw) top/cover no-repeat!important}
+html.qa-manda-theme .layer.loader-layer{background:linear-gradient(90deg,#09070a 12%,#09070a00 30%),#09070a var(--qa-sakura-landscape,none) calc(100% + 12vw) top/cover no-repeat!important;background-attachment:fixed!important}
 .qa-simple-black :is(.layer.loader-layer .loader-image,.loader-image,img[src*="/gui/loader/loader-image"]){background:radial-gradient(ellipse at 50% 70%,#ff8b38a0,transparent 58%),var(--qa-black-embers,none)!important}
 `;
             root.appendChild(earlyStyle);
         }
     } catch { /* Loading can continue without cached styles. */ }
     const script = document.createElement('script');
-    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=141-${Math.floor(Date.now() / 300000)}`;
+    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=142-${Math.floor(Date.now() / 300000)}`;
     script.async = true;
     script.onerror = () => {
         earlyStyle?.remove();
