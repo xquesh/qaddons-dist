@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         QTHEMES
 // @namespace    margonem-qthemes
-// @version      1.0.46
+// @version      1.0.47
 // @description  Motywy gry i efekty postaci.
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
@@ -19,17 +19,20 @@
     try {
         const saved = JSON.parse(localStorage.getItem('qthemes-settings') ?? localStorage.getItem('margonem_toolkit_settings') ?? '{}');
         if (saved.addons?.['sakura-theme']?.enabled) {
+            const settings = saved.addons['sakura-theme'].settings;
+            const theme = ['stellar', 'manda', 'black'].includes(settings?.themeStyle) ? settings.themeStyle : 'sakura';
             root.classList.add('qa-sakura-theme');
-            if (saved.addons['sakura-theme'].settings?.themeStyle === 'stellar') root.classList.add('qa-stellar-theme');
-            if (saved.addons['sakura-theme'].settings?.themeStyle === 'manda') root.classList.add('qa-manda-theme');
-            if (saved.addons['sakura-theme'].settings?.themeStyle === 'black') {
+            if (theme === 'stellar') root.classList.add('qa-stellar-theme');
+            if (theme === 'manda') root.classList.add('qa-manda-theme');
+            if (theme === 'black') {
                 root.classList.add('qa-simple-black');
-                if (saved.addons['sakura-theme'].settings?.emberAnimation === false) root.classList.add('qa-black-static');
+                if (settings.emberAnimation === false) root.classList.add('qa-black-static');
             }
             earlyStyle = document.createElement('style');
             earlyStyle.id = 'qthemes-sakura-early';
-            const cachedCss = localStorage.getItem('qthemes-sakura-loading-css') || localStorage.getItem('qaddons-sakura-loading-css') ||
-                '.loader-layer .inner-wrapper .inner{background:#db7199!important}';
+            const cachedCss = localStorage.getItem(`qthemes-${theme}-loading-css`) ||
+                (theme === 'sakura' ? localStorage.getItem('qaddons-sakura-loading-css') || '.loader-layer .inner-wrapper .inner{background:#db7199!important}' :
+                    'html,.layer.loader-layer{background:#09070a!important}');
             // This rule also overrides the previous version's cached CSS before runtime loads.
             earlyStyle.textContent = cachedCss + `
 .qa-sakura-theme :is(.layer.loader-layer .loader-image,.loader-image,img[src*="/gui/loader/loader-image"]){content:normal!important;object-position:10000px 10000px!important;overflow:hidden!important;font-size:0!important;background:var(--qa-sakura-cutout,none) center/contain no-repeat!important}
@@ -42,7 +45,7 @@ html.qa-manda-theme .layer.loader-layer{background:linear-gradient(90deg,#09070a
         }
     } catch { /* Loading can continue without cached styles. */ }
     const script = document.createElement('script');
-    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=146-${Math.floor(Date.now() / 300000)}`;
+    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=147-${Math.floor(Date.now() / 300000)}`;
     script.async = true;
     script.onerror = () => {
         earlyStyle?.remove();
