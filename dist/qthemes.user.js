@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         QTHEMES
 // @namespace    margonem-qthemes
-// @version      1.0.52
+// @version      1.0.53
 // @description  Motywy gry i efekty postaci.
 // @updateURL    https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
 // @downloadURL  https://xquesh.github.io/qaddons-dist/dist/qthemes.user.js
@@ -59,7 +59,7 @@ html.qa-manda-theme .layer.loader-layer{background:var(--qa-manda-wallpaper)!imp
         }
     } catch { /* Loading can continue without cached styles. */ }
     const script = document.createElement('script');
-    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=152-${Math.floor(Date.now() / 300000)}`;
+    script.src = `https://xquesh.github.io/qaddons-dist/dist/qthemes.js?v=153-${Math.floor(Date.now() / 300000)}`;
     script.async = true;
     script.onerror = () => {
         earlyStyle?.remove();
